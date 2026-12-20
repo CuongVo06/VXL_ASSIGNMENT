@@ -21,7 +21,7 @@
 | STT | Họ và tên | MSSV | GitHub username | Nhiệm vụ phụ trách | Đóng góp (%) |
 | :---: | :--- | :---: | :--- | :--- | :---: |
 | 1 | **Võ Chí Cương** | `[MSSV]` | `@[github-username]` | Nhóm trưởng; `.ioc`/`main.c`/`global`, Scheduler $O(1)$, `software_timer`, `button`, `fsm_automatic`, `fsm_manual`, tag `v1.0-final` *(nhánh `cuong`)* | **50%** |
-| 2 | **Trần Duy Tiến** | `[MSSV]` | `@[github-username]` | `traffic_light`, `dht20`, `lcd`, `fsm_tuning`, datasheets, kiểm thử hệ thống, biên tập PDF & video demo *(nhánh `tien`)* | **50%** |
+| 2 | **Trần Duy Tiến** | `[MSSV]` | `@[github-username]` | `traffic_light`, `dht20`, `lcd`, `fsm_tuning`, kiểm thử hệ thống, biên tập PDF & video demo *(nhánh `tien`)* | **50%** |
 
 ---
 
@@ -43,21 +43,11 @@ Hệ thống điều khiển đèn giao thông tại ngã tư 2 tuyến đườn
 VXL_ASSIGNMENT/
 ├── .gitignore
 ├── README.md
-├── plans/
-│   └── ke_hoach_phan_cong.md
 ├── docs/
 │   ├── README.md
 │   ├── ThongBao_BTL_CO3009.docx
-│   ├── Template_Report_BTL_CO3009.docx
-│   └── datasheets/
-│       └── README.md
-├── design/
-│   ├── README.md
-│   ├── hardware/
-│   │   └── README.md
-│   └── diagrams/
-│       └── README.md
-├── firmware/
+│   └── Template_Report_BTL_CO3009.docx
+├── traffic_light_firmware/
 │   ├── README.md
 │   └── Core/
 │       ├── README.md
@@ -65,35 +55,19 @@ VXL_ASSIGNMENT/
 │       │   └── README.md
 │       └── Src/
 │           └── README.md
-├── tests/
-│   ├── README.md
-│   ├── hardware/
-│   │   └── README.md
-│   ├── scheduler/
-│   │   └── README.md
-│   ├── modules/
-│   │   └── README.md
-│   └── system/
-│       └── README.md
-├── report/
-│   ├── README.md
-│   └── figures/
-│       └── README.md
-└── demo/
-    └── README.md
+└── report/
+    ├── README.md
+    └── figures/
+        └── README.md
 ```
 
 ### Mô tả vai trò từng thư mục chính
 
 | Thư mục | Vai trò trong dự án |
 | :--- | :--- |
-| `plans/` | Lưu kế hoạch phân công chi tiết 50%–50%, ma trận sở hữu file tuyệt đối, hợp đồng API và lộ trình triển khai theo 4 giai đoạn kỹ thuật (G1 → G4) (`ke_hoach_phan_cong.md`). |
-| `docs/` | Lưu tài liệu thông báo đề tài, mẫu báo cáo chính thức của môn học và các datasheet/schematic phần cứng (`docs/datasheets/`). |
-| `design/` | Lưu tài liệu thiết kế trước khi lập trình: bảng tra chân, tổ hợp đèn, công thức timer (`hardware/`) và các sơ đồ kiến trúc, máy trạng thái (`diagrams/`). |
-| `firmware/` | Chứa toàn bộ dự án `STM32CubeIDE` (`.ioc`, `Core/Inc/`, `Core/Src/`) được tổ chức theo kiến trúc phân lớp. |
-| `tests/` | Lưu kịch bản và checklist kiểm thử từ dưới lên (bottom-up): phần cứng, scheduler $O(1)$, từng module phụ trợ và hệ thống tổng thể. |
+| `docs/` | Lưu tài liệu thông báo đề tài và mẫu báo cáo chính thức của môn học. |
+| `traffic_light_firmware/` | Chứa toàn bộ dự án `STM32CubeIDE` (`.ioc`, `Core/Inc/`, `Core/Src/`) được tổ chức theo kiến trúc phân lớp. |
 | `report/` | Nơi soạn thảo báo cáo chính thức theo mẫu môn học (`CO3009_Nhom<XX>_Report.pdf`) và lưu hình ảnh minh họa (`figures/`). |
-| `demo/` | Lưu kịch bản trình diễn trực tiếp trên mạch `XNUCLEO-F103RB`, bộ câu hỏi vấn đáp và link video demo dự phòng. |
 
 ---
 
@@ -103,7 +77,7 @@ VXL_ASSIGNMENT/
 - `main`: Nhánh gốc tích hợp ổn định, đồng bộ sau mỗi cổng nghiệm thu giai đoạn và chốt tag nộp bài `v1.0-final` ở Bước 7.
 - `cuong`: Nhánh làm việc cố định duy nhất của **Võ Chí Cương** cho toàn bộ dự án.
 - `tien`: Nhánh làm việc cố định duy nhất của **Trần Duy Tiến** cho toàn bộ dự án.
-- **Nguyên tắc 1 file code – 1 chủ sở hữu duy nhất (0% conflict Git):** Mỗi file mã nguồn và tài liệu chỉ thuộc quyền chỉnh sửa của một thành viên cố định *(xem bảng phân quyền chi tiết và cơ chế Zero-Conflict Hook tại `plans/ke_hoach_phan_cong.md`)*. Hai thành viên đồng bộ mã nguồn bằng cách tạo Pull Request kèm review chéo để merge vào `main`, sau đó chạy `git pull origin main` về nhánh cá nhân.
+- **Nguyên tắc 1 file code – 1 chủ sở hữu duy nhất (0% conflict Git):** Mỗi file mã nguồn chỉ thuộc quyền chỉnh sửa/commit của một thành viên cố định để tránh xung đột khi tích hợp. Hai thành viên đồng bộ mã nguồn bằng cách tạo Pull Request kèm review chéo để merge vào `main`, sau đó chạy `git pull origin main` về nhánh cá nhân.
 
 ### Quy ước đóng góp & Commit
 - **Tài khoản cá nhân:** Mỗi thành viên bắt buộc commit bằng tài khoản GitHub cá nhân của mình; lịch sử commit là căn cứ đánh giá mức độ đóng góp.
@@ -117,22 +91,18 @@ VXL_ASSIGNMENT/
 
 ---
 
-## 5. Lộ trình thực hiện theo 4 giai đoạn kỹ thuật
+## 5. Trạng thái hoàn thiện & Checklist tổng quát
 
-| Giai đoạn | Phạm vi kỹ thuật | Nội dung công việc chính & Cổng nghiệm thu |
-| :---: | :--- | :--- |
-| **Giai đoạn 1 (G1)** | **Bước 1 – 4: Khởi tạo, Phần cứng & Scheduler $O(1)$** | Thiết lập repo Git (`main`, `cuong`, `tien`), thu thập datasheet/schematic, cấu hình `.ioc` (`NUCLEO-F103RB`, `SYS -> Debug: Serial Wire`), kiểm thử LED/đèn/nút nhấn/I2C, hiện thực Scheduler $O(1)$ (`SCH_Add_Task`, `SCH_Delete_Task`, `SCH_Update` $O(1)$, `SCH_Dispatch_Tasks`, one-shot) và chốt API Contract tại **Cổng G1**. |
-| **Giai đoạn 2 (G2)** | **Bước 5: 5 Module phụ trợ song song** | Hiện thực và kiểm thử độc lập 5 driver trên 2 nhánh: `software_timer`, `button` (`cuong`) và `traffic_light`, `lcd`, `dht20` non-blocking (`tien`); kiểm toán `0 HAL_Delay()` & `0 HAL_*` ngoài lớp driver/`main.c` tại **Cổng G2**. |
-| **Giai đoạn 3 (G3)** | **Bước 6: Thiết kế & 3 Máy trạng thái (FSM) + Tích hợp** | Chốt thiết kế sơ đồ khối, FSM và bố cục LCD trước khi code; hiện thực `fsm_automatic`, `fsm_manual` (`cuong`) và `fsm_tuning` (`tien`) không chứa `HAL_*`; tích hợp trọn vẹn 3 FSM + `DHT20` + `LCD` và kiểm tra liên động tại **Cổng G3**. |
-| **Giai đoạn 4 (G4)** | **Bước 7: Kiểm thử tổng thể, Báo cáo PDF & Demo** | Kiểm thử tình huống biên và chạy bền (burn-in ≥ 15–30 phút), hoàn thiện báo cáo `CO3009_Nhom<XX>_Report.pdf`, cập nhật `README.md`, quay video demo dự phòng, gắn tag `v1.0-final` trên `main` và diễn tập bảo vệ. |
+Firmware đã được hiện thực và **demo thành công trên mạch thật `XNUCLEO-F103RB`**. Hiện tại nhóm đang tiến hành chia file commit đúng tài khoản trên hai nhánh `cuong` / `tien`, hoàn thiện báo cáo và gắn tag nộp bài.
 
 ### Checklist tổng quát
-- [ ] Hoàn thành kiểm thử phần cứng cơ bản (GPIO đèn, nút nhấn, I2C `DHT20` & `LCD`).
-- [ ] Hiện thực `SCH_Update()` đạt độ phức tạp $O(1)$ và hỗ trợ one-shot task.
-- [ ] Hoàn thiện 5 module phụ trợ (`software_timer`, `button`, `traffic_light`, `dht20`, `lcd`).
-- [ ] Hoàn thiện 3 máy trạng thái (`AUTOMATIC`, `MANUAL`, `TUNING`) không chứa hàm `HAL_*`.
-- [ ] Kiểm thử chạy ổn định liên tục, không bao giờ để 2 tuyến cùng đèn Xanh.
-- [ ] Hoàn thiện báo cáo `CO3009_Nhom<XX>_Report.pdf`, đẩy code lên `main` và gắn tag `v1.0-final`.
+- [x] Kiểm thử phần cứng cơ bản (GPIO đèn, nút nhấn, I2C `DHT20` & `LCD`).
+- [x] Hiện thực `SCH_Update()` đạt độ phức tạp $O(1)$ và hỗ trợ one-shot task.
+- [x] Hoàn thiện 5 module phụ trợ (`software_timer`, `button`, `traffic_light`, `dht20`, `lcd`).
+- [x] Hoàn thiện 3 máy trạng thái (`AUTOMATIC`, `MANUAL`, `TUNING`) không chứa hàm `HAL_*`.
+- [x] Demo chạy ổn định trên mạch thật, không bao giờ để 2 tuyến cùng đèn Xanh.
+- [ ] Hoàn thiện chia file commit trên `cuong`/`tien` và merge vào `main`.
+- [ ] Hoàn thiện báo cáo `CO3009_Nhom<XX>_Report.pdf`, gắn tag `v1.0-final` và nộp bài.
 
 ---
 
@@ -142,7 +112,7 @@ VXL_ASSIGNMENT/
    - Trong `STM32CubeIDE`, chọn dự án từ thẻ **Board Selector** với bo mạch **`NUCLEO-F103RB`** (chip `STM32F103RB`).
    - Mở file `.ioc` → vào **`Pinout & Configuration -> System Core -> SYS`** → mục **Debug** bắt buộc chọn **`Serial Wire`** để tránh khóa chân nạp SWD sau lần nạp đầu tiên.
 2. **Mở dự án có sẵn:**
-   - Chọn **`File -> Open Projects from File System...`** và trỏ tới thư mục `firmware/`.
+   - Chọn **`File -> Open Projects from File System...`** và trỏ tới thư mục `traffic_light_firmware/`.
 3. **Biên dịch (Build):**
    - Nhấn **`Ctrl + B`** (hoặc biểu tượng cây búa) để biên dịch cấu hình `Debug` hoặc `Release` và kiểm tra không có lỗi (`0 errors`).
 4. **Nạp chương trình (Run / Debug):**
