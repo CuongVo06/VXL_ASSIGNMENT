@@ -1,0 +1,15 @@
+# STM32CubeIDE build outputs & metadata (theo Bước 1 - ThongBao_BTL_CO3009.docx)
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.map
+*.su
+.metadata/
+
+# File tạm của hệ điều hành và soạn thảo báo cáo
+~$*.docx
+~$*.pptx
+.DS_Store
+Thumbs.db
