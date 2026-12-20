@@ -18,10 +18,10 @@
 
 ### Bảng phân công thành viên nhóm
 
-| STT | Họ và tên | MSSV | GitHub username | Nhiệm vụ phụ trách | Đóng góp (%) |
+| STT | Họ và tên | MSSV | GitHub username | Nhiệm vụ phụ trách | Phân công dự kiến (%) |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| 1 | **Võ Chí Cương** | `[MSSV]` | `@[github-username]` | Nhóm trưởng; `.ioc`/`main.c`/`global`, Scheduler $O(1)$, `software_timer`, `button`, `fsm_automatic`, `fsm_manual`, tag `v1.0-final` *(nhánh `cuong`)* | **50%** |
-| 2 | **Trần Duy Tiến** | `[MSSV]` | `@[github-username]` | `traffic_light`, `dht20`, `lcd`, `fsm_tuning`, kiểm thử hệ thống, biên tập PDF & video demo *(nhánh `tien`)* | **50%** |
+| 1 | **Võ Chí Cương** | `[MSSV]` | `@CuongVo06` | Phụ trách `.ioc`, `main`, `global`, `scheduler`, `software_timer` và `fsm_automatic`. Kiểm tra hai đèn đỏ 0,5 s sau reset, tác vụ one-shot và bốn pha AUTO. Viết, biên tập báo cáo, hoàn thiện sơ đồ tổng thể và xuất PDF. | **50%** |
+| 2 | **Trần Duy Tiến** | 2413488 | `@neit087` | Phụ trách `button`, `fsm_manual`, `fsm_tuning`, `traffic_light`, `dht20` và `lcd`. Soạn ca thử nút nhấn, chuyển chế độ, lưu bộ thời gian đúng/sai, đối chiếu LED với LCD và kiểm tra chu kỳ DHT20 5 s. Chuẩn bị sơ đồ MANUAL/TUNING, bảng kết quả, ảnh có chú thích và kịch bản demo gửi Cương để chèn trực tiếp vào báo cáo. | **50%** |
 
 ---
 
@@ -73,11 +73,9 @@ VXL_ASSIGNMENT/
 
 ## 4. Quy ước phát triển & Git Workflow
 
-### Quản lý nhánh (Branching Model)
-- `main`: Nhánh gốc tích hợp ổn định, đồng bộ sau mỗi cổng nghiệm thu giai đoạn và chốt tag nộp bài `v1.0-final` ở Bước 7.
-- `cuong`: Nhánh làm việc cố định duy nhất của **Võ Chí Cương** cho toàn bộ dự án.
-- `tien`: Nhánh làm việc cố định duy nhất của **Trần Duy Tiến** cho toàn bộ dự án.
-- **Nguyên tắc 1 file code – 1 chủ sở hữu duy nhất (0% conflict Git):** Mỗi file mã nguồn chỉ thuộc quyền chỉnh sửa/commit của một thành viên cố định để tránh xung đột khi tích hợp. Hai thành viên đồng bộ mã nguồn bằng cách tạo Pull Request kèm review chéo để merge vào `main`, sau đó chạy `git pull origin main` về nhánh cá nhân.
+### Làm việc trên nhánh `main`
+
+Hai thành viên đồng bộ bằng `git pull --ff-only origin main` trước khi làm việc và push các commit của mình lên `main`. Cương commit phần lõi, kết quả kiểm thử AUTO và các bản cập nhật báo cáo. Tiến đưa bản firmware chung lên khi nhóm sẵn sàng, sau đó commit phần ngoại vi, kiểm thử và minh chứng.
 
 ### Quy ước đóng góp & Commit
 - **Tài khoản cá nhân:** Mỗi thành viên bắt buộc commit bằng tài khoản GitHub cá nhân của mình; lịch sử commit là căn cứ đánh giá mức độ đóng góp.
@@ -87,13 +85,13 @@ VXL_ASSIGNMENT/
   - `"scheduler: add one-shot task support"`
   - `"button: implement 10ms debounce logic"`
   - `"fsm: handle safe transition from manual to automatic"`
-- **Chốt phiên bản nộp bài:** Khi hoàn tất kiểm thử tổng thể, tiến hành gộp vào nhánh `main` và gắn tag nộp bài `v1.0-final`.
+- **Chốt phiên bản nộp bài:** Sau khi kiểm thử tổng thể, nhóm gắn tag `v1.0-final` tại commit dùng để nộp trên `main`.
 
 ---
 
 ## 5. Trạng thái hoàn thiện & Checklist tổng quát
 
-Firmware đã được hiện thực và **demo thành công trên mạch thật `XNUCLEO-F103RB`**. Hiện tại nhóm đang tiến hành chia file commit đúng tài khoản trên hai nhánh `cuong` / `tien`, hoàn thiện báo cáo và gắn tag nộp bài.
+Firmware đã được hiện thực và **demo thành công trên mạch thật `XNUCLEO-F103RB`**. Nhóm đang đưa các module lên `main` và hoàn thiện báo cáo.
 
 ### Checklist tổng quát
 - [x] Kiểm thử phần cứng cơ bản (GPIO đèn, nút nhấn, I2C `DHT20` & `LCD`).
@@ -101,7 +99,7 @@ Firmware đã được hiện thực và **demo thành công trên mạch thật
 - [x] Hoàn thiện 5 module phụ trợ (`software_timer`, `button`, `traffic_light`, `dht20`, `lcd`).
 - [x] Hoàn thiện 3 máy trạng thái (`AUTOMATIC`, `MANUAL`, `TUNING`) không chứa hàm `HAL_*`.
 - [x] Demo chạy ổn định trên mạch thật, không bao giờ để 2 tuyến cùng đèn Xanh.
-- [ ] Hoàn thiện chia file commit trên `cuong`/`tien` và merge vào `main`.
+- [ ] Tích hợp đủ các module của hai thành viên và build lại firmware từ nhánh `main`.
 - [ ] Hoàn thiện báo cáo `CO3009_Nhom<XX>_Report.pdf`, gắn tag `v1.0-final` và nộp bài.
 
 ---
