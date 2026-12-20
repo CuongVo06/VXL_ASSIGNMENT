@@ -21,4 +21,4 @@ Thư mục này lưu giữ toàn bộ hình ảnh gốc (`.png`, `.jpg`, `.svg`)
 
 - **Độ rõ nét:** Xuất ảnh ở độ phân giải cao (tối thiểu `300 DPI` hoặc kích thước đủ lớn đối với ảnh PNG) để chữ và nhãn cung chuyển trên sơ đồ không bị mờ khi xuất PDF hoặc in ấn.
 - **Tương phản & Nền:** Ưu tiên sử dụng **nền trắng**, chữ đen/màu đậm dễ đọc trên nền giấy trắng của tài liệu Word/PDF.
-- **Đồng bộ nguồn:** Mọi sơ đồ `fig_1_2` đến `fig_3_3` phải được xuất trực tiếp từ các file thiết kế gốc trong `design/diagrams/` để bảo đảm khi chỉnh sửa thiết kế có thể cập nhật đồng bộ sang báo cáo.
+- **Đồng bộ nguồn:** Mọi sơ đồ `fig_1_2` đến `fig_3_3` nên được xuất từ file thiết kế gốc để bảo đảm dễ cập nhật đồng bộ khi chỉnh sửa báo cáo.

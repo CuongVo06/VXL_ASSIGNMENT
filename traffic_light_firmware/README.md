@@ -1,4 +1,4 @@
-# Mã nguồn Firmware STM32CubeIDE (`firmware/`)
+# Mã nguồn Firmware STM32CubeIDE (`traffic_light_firmware/`)
 
 Thư mục này chứa toàn bộ dự án `STM32CubeIDE` cho bo mạch **`XNUCLEO-F103RB`** (vi điều khiển **`STM32F103RB`**).
 
@@ -18,16 +18,16 @@ Khi tạo hoặc cấu hình dự án trên `STM32CubeIDE`, **BẮT BUỘC** th�
 
 ## 2. Cấu hình `.ioc` ban đầu (Bước 2.4)
 
-1. **GPIO:** Cấu hình các chân Output cho 2 module đèn giao thông (`D3–D6`), LED trên bo (`PA5`, `PC9`) và Input cho 4 nút nhấn (`D7–D10`) + nút `USER` (`PC13`) đúng theo bảng tra chân tại `design/hardware/README.md`.
+1. **GPIO:** Cấu hình các chân Output cho 2 module đèn giao thông (`D3–D6`), LED trên bo (`PA5`, `PC9`) và Input cho 4 nút nhấn (`D7–D10`) + nút `USER` (`PC13`) đúng theo bảng tra chân phần cứng của nhóm.
 2. **I2C:** Bật ngoại vi **`I2C1`** (chế độ Standard/Fast phù hợp cho cả `DHT20` và `LCD I2C` trên khe đỏ).
 3. **Timer:** Cấu hình một Timer (ví dụ **`TIM2`**) với giá trị `PSC` và `ARR` đã tính theo `f_TIM` thực tế để tạo ngắt chu kỳ chính xác **`10 ms`**, đồng thời **bật ngắt Timer trong thẻ NVIC Settings**.
 
 ---
 
-## 3. Tích hợp dự án STM32CubeIDE với cây thư mục `Core/`
+## 3. Cấu trúc dự án STM32CubeIDE hiện tại
 
-- Khi khởi tạo dự án trên `STM32CubeIDE`, tạo hoặc lưu dự án trực tiếp trong thư mục `firmware/` (hoặc gộp các thư mục `Core/Inc/`, `Core/Src/`, `Drivers/` và file `.ioc`, `.project`, `.cproject` tại `firmware/`).
-- Bảo đảm thành viên khác trong nhóm sau khi `git clone` có thể mở trực tiếp bằng thao tác **`File -> Open Projects from File System...`** trỏ tới `firmware/`, sau đó build (`Ctrl + B`) và nạp (`Run`) ngay mà không cần cấu hình lại đường dẫn.
+- Dự án `Traffic_Light.ioc` đã được tích hợp đầy đủ trong `traffic_light_firmware/` gồm: `.project`, `.cproject`, `.mxproject`, `.settings/`, `Traffic_Light.ioc`, `Traffic_Light.launch`, `STM32F103RBTX_FLASH.ld`, `Drivers/` và `Core/` (`Startup/`, `Inc/`, `Src/`). *(Thư mục `Debug/` do IDE tự sinh khi build đã được `.gitignore` loại trừ.)*
+- Thành viên trong nhóm sau khi `git clone` chỉ cần mở trực tiếp bằng thao tác **`File -> Open Projects from File System...`** trỏ tới `traffic_light_firmware/`, sau đó build (`Ctrl + B`) và nạp (`Run`) ngay mà không cần cấu hình lại đường dẫn.
 
 ---
 

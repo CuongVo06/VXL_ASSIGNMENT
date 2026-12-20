@@ -12,7 +12,7 @@ Thư mục này lưu trữ các văn bản hướng dẫn chính thức của m�
 2. **`Template_Report_BTL_CO3009.docx`**
    - Mẫu báo cáo chính thức của môn học (gồm 5 chương chuẩn, trang bìa, hướng dẫn trình bày sơ đồ, bảng tra chân, trích đoạn mã nguồn và tài liệu tham khảo).
 
-> **Lưu ý:** Hai tài liệu đề bài `.docx` có sẵn trong thư mục này chỉ dùng để tra cứu và tham khảo trong nhóm, **không chỉnh sửa, không di chuyển và không cần nộp lại** trong sản phẩm cuối cùng. Các datasheet/schematic phần cứng tải thêm được lưu tập trung tại thư mục con [`datasheets/`](./datasheets/README.md).
+> **Lưu ý:** Hai tài liệu đề bài `.docx` có sẵn trong thư mục này chỉ dùng để tra cứu và tham khảo trong nhóm, **không chỉnh sửa, không di chuyển và không cần nộp lại** trong sản phẩm cuối cùng.
 
 ---
 

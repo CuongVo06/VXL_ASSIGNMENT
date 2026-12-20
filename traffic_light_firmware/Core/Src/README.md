@@ -1,6 +1,6 @@
-# Thư mục Mã nguồn (`firmware/Core/Src/`)
+# Thư mục Mã nguồn (`traffic_light_firmware/Core/Src/`)
 
-Thư mục này chứa các file `.c` hiện thực tương ứng với từng header trong `Core/Inc/`, cùng với `main.c` và các file hệ thống do `STM32CubeIDE` sinh ra.
+Thư mục này chứa đủ 10 file `.c` ứng dụng hiện thực tương ứng với từng header trong `Core/Inc/`, cùng với `main.c` và các file hệ thống do `STM32CubeIDE` sinh ra (`stm32f1xx_hal_msp.c`, `stm32f1xx_it.c`, `system_stm32f1xx.c`, `syscalls.c`, `sysmem.c`).
 
 ---
 

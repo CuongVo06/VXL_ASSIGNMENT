@@ -1,10 +1,10 @@
-# Thư mục Header (`firmware/Core/Inc/`)
+# Thư mục Header (`traffic_light_firmware/Core/Inc/`)
 
-Thư mục này lưu giữ các file header (`.h`) được phân chia rõ ràng theo 4 lớp kiến trúc (ngoài `main.h` và các file `stm32f1xx_*.h` do STM32CubeIDE tự sinh).
+Thư mục này lưu giữ các file header (`.h`) được phân chia rõ ràng theo 4 lớp kiến trúc (ngoài `main.h`, `stm32f1xx_hal_conf.h` và `stm32f1xx_it.h` do STM32CubeIDE tự sinh).
 
 ---
 
-## 1. Danh sách các file header dự kiến (Bước 4 – Bước 6 & Mục 5.1 Báo cáo)
+## 1. Danh sách các file header hiện có (Bước 4 – Bước 6 & Mục 5.1 Báo cáo)
 
 | Nhóm lớp | Tên file `.h` | Nội dung khai báo chính |
 | :--- | :--- | :--- |

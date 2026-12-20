@@ -1,9 +1,10 @@
-# Kiến trúc mã nguồn ứng dụng (`firmware/Core/`)
+# Kiến trúc mã nguồn ứng dụng (`traffic_light_firmware/Core/`)
 
 Thư mục `Core/` tuân theo cấu trúc chuẩn do `STM32CubeIDE` sinh ra và định hướng tổ chức mã nguồn tại **Mục 5.1** của `Template_Report_BTL_CO3009.docx`:
 
 - [`Inc/`](./Inc/README.md): Chứa toàn bộ file header (`.h`) khai báo kiểu dữ liệu, hằng số và nguyên mẫu hàm công khai.
 - [`Src/`](./Src/README.md): Chứa toàn bộ file mã nguồn (`.c`) hiện thực chi tiết, cùng với `main.c` và các file cấu hình ngắt/hệ thống của STM32.
+- `Startup/`: Chứa file khởi động assembly `startup_stm32f103rbtx.s` cho vi điều khiển `STM32F103RBTX`.
 
 ---
 

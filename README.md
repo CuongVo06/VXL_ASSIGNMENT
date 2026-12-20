@@ -48,12 +48,29 @@ VXL_ASSIGNMENT/
 │   ├── ThongBao_BTL_CO3009.docx
 │   └── Template_Report_BTL_CO3009.docx
 ├── traffic_light_firmware/
+│   ├── .cproject
+│   ├── .mxproject
+│   ├── .project
+│   ├── .settings/
+│   ├── Drivers/
+│   ├── STM32F103RBTX_FLASH.ld
+│   ├── Traffic_Light.ioc
+│   ├── Traffic_Light.launch
 │   ├── README.md
 │   └── Core/
 │       ├── README.md
+│       ├── Startup/
+│       │   └── startup_stm32f103rbtx.s
 │       ├── Inc/
+│       │   ├── button.h, dht20.h, fsm_automatic.h, fsm_manual.h, fsm_tuning.h,
+│       │   ├── global.h, lcd.h, scheduler.h, software_timer.h, traffic_light.h,
+│       │   ├── main.h, stm32f1xx_hal_conf.h, stm32f1xx_it.h
 │       │   └── README.md
 │       └── Src/
+│           ├── button.c, dht20.c, fsm_automatic.c, fsm_manual.c, fsm_tuning.c,
+│           ├── global.c, lcd.c, scheduler.c, software_timer.c, traffic_light.c,
+│           ├── main.c, stm32f1xx_hal_msp.c, stm32f1xx_it.c,
+│           ├── syscalls.c, sysmem.c, system_stm32f1xx.c
 │           └── README.md
 └── report/
     ├── README.md
@@ -91,7 +108,7 @@ Hai thành viên đồng bộ bằng `git pull --ff-only origin main` trước k
 
 ## 5. Trạng thái hoàn thiện & Checklist tổng quát
 
-Firmware đã được hiện thực và **demo thành công trên mạch thật `XNUCLEO-F103RB`**. Nhóm đang đưa các module lên `main` và hoàn thiện báo cáo.
+Firmware đã được hiện thực đầy đủ trong `traffic_light_firmware/` và **demo thành công trên mạch thật `XNUCLEO-F103RB`**. Nhóm đang hoàn tất commit tích hợp trên `main`, build kiểm chứng lại và biên tập báo cáo.
 
 ### Checklist tổng quát
 - [x] Kiểm thử phần cứng cơ bản (GPIO đèn, nút nhấn, I2C `DHT20` & `LCD`).
